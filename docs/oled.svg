@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Ejemplo de la pantalla OLED</title>
+  <desc id="descripcion">Mockup de la pantalla OLED mostrando hora, fecha, clima y ciudad.</desc>
+  <style>
+    .fondo { fill: #e2e8f0; }
+    .marco { fill: #0f172a; stroke: #475569; stroke-width: 8; }
+    .pantalla { fill: #020617; }
+    .texto { font-family: "DejaVu Sans Mono", monospace; fill: #7dd3fc; }
+    .hora { font-size: 46px; font-weight: 700; }
+    .normal { font-size: 17px; }
+    .ciudad { font-size: 16px; fill: #bae6fd; }
+  </style>
+  <rect width="420" height="250" class="fondo"/>
+  <rect x="35" y="20" width="350" height="210" rx="12" class="marco"/>
+  <rect x="50" y="35" width="320" height="180" rx="4" class="pantalla"/>
+  <text x="66" y="88" class="texto hora">14:30</text>
+  <text x="66" y="118" class="texto normal">miercoles 2 de</text>
+  <text x="66" y="139" class="texto normal">diciembre</text>
+  <text x="66" y="171" class="texto normal">18 C  Parcialmente</text>
+  <text x="66" y="192" class="texto normal">nublado</text>
+  <text x="66" y="211" class="texto ciudad">Santiago</text>
+</svg>

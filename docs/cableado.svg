@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Cableado del asistente ESP32-C3 con OLED</title>
+  <desc id="descripcion">Diagrama de conexiones entre el ESP32-C3 SuperMini, dos botones y una pantalla OLED SSD1306 por I2C.</desc>
+  <style>
+    .titulo { font-family: Arial, Helvetica, sans-serif; font-size: 28px; font-weight: 700; fill: #0f172a; }
+    .subtitulo { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #475569; }
+    .placa { fill: #0f172a; stroke: #334155; stroke-width: 3; }
+    .modulo { fill: #020617; stroke: #38bdf8; stroke-width: 3; }
+    .boton { fill: #fff7ed; stroke: #f97316; stroke-width: 3; }
+    .pin { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
+    .texto { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #334155; }
+    .texto-placa { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #e2e8f0; }
+    .texto-oled { font-family: monospace; font-size: 15px; fill: #7dd3fc; }
+    .cable { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .vcc { stroke: #ef4444; }
+    .gnd { stroke: #111827; }
+    .sda { stroke: #2563eb; }
+    .scl { stroke: #16a34a; }
+    .btn1 { stroke: #f97316; }
+    .btn2 { stroke: #a855f7; }
+    .nota { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #475569; }
+  </style>
+
+  <rect width="1000" height="780" fill="#f8fafc"/>
+  <text x="500" y="42" text-anchor="middle" class="titulo">Asistente ESP32-C3 · cableado</text>
+  <text x="500" y="68" text-anchor="middle" class="subtitulo">Botones con pull-up interno · OLED SSD1306 128×64 por I2C</text>
+
+  <!-- ESP32 -->
+  <rect x="90" y="120" width="280" height="390" rx="18" class="placa"/>
+  <text x="230" y="158" text-anchor="middle" class="texto-placa" font-weight="700">ESP32-C3 SuperMini</text>
+  <text x="230" y="182" text-anchor="middle" class="texto-placa">USB-C de datos → PC</text>
+
+  <!-- Pines derecha (OLED) -->
+  <circle cx="370" cy="220" r="9" class="pin"/>
+  <text x="345" y="225" text-anchor="end" class="texto-placa">3V3</text>
+  <circle cx="370" cy="275" r="9" class="pin"/>
+  <text x="345" y="280" text-anchor="end" class="texto-placa">GND</text>
+  <circle cx="370" cy="330" r="9" class="pin"/>
+  <text x="345" y="335" text-anchor="end" class="texto-placa">GPIO6</text>
+  <circle cx="370" cy="385" r="9" class="pin"/>
+  <text x="345" y="390" text-anchor="end" class="texto-placa">GPIO7</text>
+
+  <!-- Pines izquierda (botones) -->
+  <circle cx="90" cy="300" r="9" class="pin"/>
+  <text x="115" y="305" class="texto-placa">GPIO4</text>
+  <circle cx="90" cy="355" r="9" class="pin"/>
+  <text x="115" y="360" class="texto-placa">GPIO5</text>
+  <circle cx="90" cy="430" r="9" class="pin"/>
+  <text x="115" y="435" class="texto-placa">GND</text>
+
+  <!-- OLED -->
+  <rect x="690" y="120" width="230" height="300" rx="14" class="modulo"/>
+  <text x="805" y="158" text-anchor="middle" class="texto-oled" font-weight="700">OLED SSD1306</text>
+  <text x="805" y="180" text-anchor="middle" class="texto-oled">128 × 64</text>
+  <circle cx="690" cy="220" r="9" class="pin"/>
+  <text x="715" y="225" class="texto-oled">VCC</text>
+  <circle cx="690" cy="275" r="9" class="pin"/>
+  <text x="715" y="280" class="texto-oled">GND</text>
+  <circle cx="690" cy="330" r="9" class="pin"/>
+  <text x="715" y="335" class="texto-oled">SDA</text>
+  <circle cx="690" cy="385" r="9" class="pin"/>
+  <text x="715" y="390" class="texto-oled">SCL</text>
+
+  <!-- Cables OLED -->
+  <path d="M379 220 H690" class="cable vcc"/>
+  <path d="M379 275 H690" class="cable gnd"/>
+  <path d="M379 330 H690" class="cable sda"/>
+  <path d="M379 385 H690" class="cable scl"/>
+
+  <rect x="470" y="203" width="70" height="24" rx="6" fill="#f8fafc"/>
+  <text x="505" y="220" text-anchor="middle" class="nota">3.3 V</text>
+  <rect x="470" y="258" width="70" height="24" rx="6" fill="#f8fafc"/>
+  <text x="505" y="275" text-anchor="middle" class="nota">GND</text>
+  <rect x="454" y="313" width="100" height="24" rx="6" fill="#f8fafc"/>
+  <text x="504" y="330" text-anchor="middle" class="nota">SDA</text>
+  <rect x="454" y="368" width="100" height="24" rx="6" fill="#f8fafc"/>
+  <text x="504" y="385" text-anchor="middle" class="nota">SCL</text>
+
+  <!-- Botón 1 -->
+  <rect x="120" y="535" width="190" height="64" rx="12" class="boton"/>
+  <text x="215" y="561" text-anchor="middle" class="texto" font-weight="700">Botón 1</text>
+  <text x="215" y="582" text-anchor="middle" class="texto">Música / Clima</text>
+  <path d="M81 300 H50 V567 H120" class="cable btn1"/>
+  <circle cx="120" cy="567" r="8" class="pin"/>
+  <circle cx="310" cy="567" r="8" class="pin"/>
+
+  <!-- Botón 2 -->
+  <rect x="120" y="625" width="190" height="64" rx="12" class="boton"/>
+  <text x="215" y="651" text-anchor="middle" class="texto" font-weight="700">Botón 2</text>
+  <text x="215" y="672" text-anchor="middle" class="texto">Hora / Fecha</text>
+  <path d="M81 355 H32 V657 H120" class="cable btn2"/>
+  <circle cx="120" cy="657" r="8" class="pin"/>
+  <circle cx="310" cy="657" r="8" class="pin"/>
+
+  <!-- GND común de botones -->
+  <path d="M81 430 H20 V720 H350 V657" class="cable gnd"/>
+  <path d="M350 567 H310" class="cable gnd"/>
+  <text x="370" y="724" class="nota">GND común</text>
+
+  <!-- Notas -->
+  <text x="500" y="742" text-anchor="middle" class="nota">Los botones no necesitan resistencias: usan INPUT_PULLUP.</text>
+  <text x="500" y="758" text-anchor="middle" class="nota">Si el módulo OLED no trae pull-ups I2C, agregá 4.7 kΩ entre SDA/SCL y 3.3 V.</text>
+</svg>

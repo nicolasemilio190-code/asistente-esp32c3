@@ -1,0 +1,19 @@
+# --- Núcleo del asistente ---------------------------------------------------
+pyserial>=3.5
+requests>=2.31
+pyttsx3>=2.90
+
+# --- Lectura multimedia en Windows 10/11 (SMTC) -----------------------------
+# En Linux se usa playerctl (MPRIS) y en macOS AppleScript, por eso este
+# paquete solo se instala en Windows.
+winrt-Windows.Media.Control>=2.2.0; sys_platform == "win32"
+
+# --- Opcional: voz neuronal (requiere internet y mpv o ffplay) --------------
+# Instala también el reproductor:
+#   Linux:   sudo apt install mpv
+#   Windows: https://mpv.io/installation/  (mpv.exe en el PATH)
+#   macOS:   brew install mpv
+# Después:
+#   pip install edge-tts
+#   python asistente_pc.py --tts edge --voice es-ES-ElviraNeural
+# edge-tts>=6.1
