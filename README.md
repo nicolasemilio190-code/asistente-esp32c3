@@ -388,21 +388,23 @@ La pantalla muestra:
 
 ```
 ┌──────────────────────┐
-│ 14:30                │  ← hora en tamaño grande
-│ miercoles 2 de       │  ← fecha (sin tildes)
-│ diciembre            │
-│ 18 C  Parcialmente   │  ← temperatura y condición
-│ nublado              │
+│ 14:30                │  ← hora grande (tamaño 3)
+│ mie 2 dic            │  ← fecha compacta
+│ 18 C                 │  ← temperatura grande (tamaño 2)
+│ Parcialmente nublado │  ← condición
 │ Santiago             │  ← ciudad
 └──────────────────────┘
 ```
 
+- La **hora** se muestra en tamaño grande para que se lea desde lejos.
+- La **temperatura** también usa un tamaño mayor.
+- La **fecha** se envía compacta (`mie 2 dic`) para que entre en una línea.
 - La **hora y la fecha** se envían cada **30 segundos**.
 - El **clima** se consulta y se envía cada **10 minutos**.
 - Ambos se actualizan inmediatamente al conectar el USB.
 - Al pulsar el botón de clima o de fecha, la OLED también se actualiza.
 - La fuente estándar de Adafruit no incluye tildes, por eso el texto viaja sin
-  acentos: `miercoles`, `sabado`, etc.
+  acentos: `mie`, `sab`, etc.
 - Si la PC no está conectada o todavía no envió datos, la OLED muestra
   `--:--` y `Sin datos`.
 
@@ -444,15 +446,16 @@ CMD:DATETIME
 ### PC → ESP32
 
 ```
-TIME:14:30|miercoles 2 de diciembre
+TIME:14:30|mie 2 dic
 WEATHER:18|Parcialmente nublado|Santiago
 ```
 
-Los campos se separan con `|`.
+Los campos se separan con `|`. La fecha de la OLED es compacta para que quepa
+en una sola línea; la frase hablada sigue usando el día y el mes completos.
 
 | Mensaje | Campos |
 |---|---|
-| `TIME:` | hora `HH:MM` + fecha |
+| `TIME:` | hora `HH:MM` + fecha compacta |
 | `WEATHER:` | temperatura + condición + ciudad |
 
 El firmware:

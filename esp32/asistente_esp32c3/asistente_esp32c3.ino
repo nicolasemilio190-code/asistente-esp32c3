@@ -55,7 +55,7 @@
  *      CMD:DATETIME
  *
  *    PC -> ESP32 (datos para la OLED, una línea por mensaje):
- *      TIME:14:30|miercoles 2 de diciembre
+ *      TIME:14:30|mie 2 dic
  *      WEATHER:18|Parcialmente nublado|Santiago
  *
  *    La PC envía la hora cada 30 s y el clima cada 10 minutos. También los
@@ -189,8 +189,9 @@ bool iniciarOLED() {
   }
 
   oled.setTextWrap(false);
-  oled.clearDisplay();
   oled.setTextColor(SSD1306_WHITE);
+  oled.dim(false);  // Asegura el brillo máximo del panel.
+  oled.clearDisplay();
   oled.display();
   return true;
 }
@@ -264,28 +265,29 @@ void dibujarPantalla() {
 
   oled.clearDisplay();
 
-  // Hora grande (fuente 5x7 ampliada x2: caben 5 caracteres "HH:MM").
-  oled.setTextSize(2);
+  // Hora grande: "HH:MM" ocupa 90 px de ancho y 24 px de alto.
+  oled.setTextSize(3);
   oled.setCursor(0, 0);
   oled.print(hora.length() > 0 ? hora : String("--:--"));
 
-  // Fecha en tamaño normal, hasta 2 líneas.
+  // Fecha compacta en una sola línea: "mie 2 dic".
   oled.setTextSize(1);
-  int y = 18;
-  if (fecha.length() > 0) {
-    y = imprimirAjustado(fecha, 0, y, 21, 2, 8);
-  }
+  oled.setCursor(0, 24);
+  oled.print(recortar(fecha, 21));
 
-  // Clima: temperatura y condición, hasta 2 líneas.
-  y = max(y + 2, 36);
-  String clima = climaTemp + " C  " + climaCond;
-  y = imprimirAjustado(clima, 0, y, 21, 2, 8);
+  // Temperatura grande: "18 C" o "-3 C".
+  oled.setTextSize(2);
+  oled.setCursor(0, 32);
+  oled.print(recortar(climaTemp + " C", 5));
+
+  // Condición del clima, a todo el ancho.
+  oled.setTextSize(1);
+  oled.setCursor(0, 48);
+  oled.print(recortar(climaCond, 21));
 
   // Ciudad, en la última línea.
-  if (climaLugar.length() > 0) {
-    oled.setCursor(0, min(56, y + 2));
-    oled.print(recortar(climaLugar, 21));
-  }
+  oled.setCursor(0, 56);
+  oled.print(recortar(climaLugar, 21));
 
   oled.display();
 }
@@ -299,7 +301,7 @@ void enviarComando(const __FlashStringHelper *comando) {
 }
 
 void procesarLinea(const String &linea) {
-  // Hora y fecha: "TIME:14:30|miercoles 2 de diciembre"
+  // Hora y fecha: "TIME:14:30|mie 2 dic"
   if (linea.startsWith("TIME:")) {
     String datos = linea.substring(5);
     int separador = datos.indexOf('|');

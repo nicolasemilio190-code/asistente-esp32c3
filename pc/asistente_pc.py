@@ -90,6 +90,22 @@ MESES = (
     "noviembre",
     "diciembre",
 )
+# Versiones compactas para la OLED: la pantalla tiene solo 128x64 px.
+DIAS_SEMANA_CORTOS = ("lun", "mar", "mie", "jue", "vie", "sab", "dom")
+MESES_CORTOS = (
+    "ene",
+    "feb",
+    "mar",
+    "abr",
+    "may",
+    "jun",
+    "jul",
+    "ago",
+    "sep",
+    "oct",
+    "nov",
+    "dic",
+)
 
 # Códigos WMO que devuelve Open-Meteo -> descripción en español.
 WMO_ES = {
@@ -242,12 +258,15 @@ def get_oled_datetime() -> tuple[str, str]:
     """Hora y fecha compactas y sin tildes para la pantalla OLED."""
     now = dt.datetime.now()
     hora = now.strftime("%H:%M")
-    fecha = f"{DIAS_SEMANA[now.weekday()]} {now.day} de {MESES[now.month - 1]}"
+    fecha = (
+        f"{DIAS_SEMANA_CORTOS[now.weekday()]} "
+        f"{now.day} {MESES_CORTOS[now.month - 1]}"
+    )
     return hora, ascii_fold(fecha)
 
 
 def time_to_oled() -> str:
-    """Línea que entiende el firmware: TIME:14:30|miercoles 2 de diciembre"""
+    """Línea que entiende el firmware: TIME:14:30|mie 2 dic"""
     hora, fecha = get_oled_datetime()
     return f"TIME:{hora}|{fecha}"
 
